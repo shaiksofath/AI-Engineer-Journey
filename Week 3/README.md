@@ -1,302 +1,265 @@
 
-# 🐍 AI ENGINEER ROADMAP – WEEK 3
-# OOP + FILE HANDLING + EXCEPTION HANDLING + NUMPY
+# 🚀 WEEK 3 – PYTHON FOR AI ENGINEERS
 
-🎯 WEEK 3 GOAL:
-Write Python programs independently using OOP,
-File Handling, Exception Handling and NumPy basics.
+## 🎯 WEEKLY OBJECTIVE
+By the end of this week, I should be able to:
+- Understand Object-Oriented Programming in Python.
+- Create classes and objects.
+- Understand inheritance, polymorphism and encapsulation.
+- Read and write files using Python.
+- Handle errors using exception handling.
+- Understand NumPy arrays and basic operations.
+- Build a mini-project using Python.
 
-==================================================
-📅 DAY 1 – OBJECT ORIENTED PROGRAMMING (OOP)
-==================================================
+---
 
-📌 1. What is OOP?
+# 📅 DAY 1 – INTRODUCTION TO OOP
 
-📖 DEFINITION:
-OOP stands for Object Oriented Programming.
-It is a programming approach based on classes and objects.
-It helps organize code and reuse code.
+## 1. 📌 Object-Oriented Programming (OOP)
 
-⭐ IMPORTANT:
-- OOP makes code reusable and organized.
-- Python supports OOP.
-- Java also follows OOP principles.
+### 📖 Definition
+OOP is a programming approach that organizes code using classes and objects.
 
-------------------------------------------
+It helps us write reusable, organized and maintainable code.
 
-📌 2. Class
+### ⭐ Four Main OOP Concepts
+1. Encapsulation
+2. Inheritance
+3. Polymorphism
+4. Abstraction
 
-📖 DEFINITION:
-A class is a blueprint or template used to create objects.
+## 2. 📌 Class
 
-💻 QUICK EXAMPLE:
+### 📖 Definition
+A class is a blueprint used to create objects.
 
+### 💻 Example
+```python
 class Student:
     name = "Sofath"
     age = 20
 
-⭐ IMPORTANT:
-- A class is a blueprint.
-- It defines attributes and methods.
-- Use the class keyword to create a class.
-
-------------------------------------------
-
-📌 3. Object
-
-📖 DEFINITION:
-An object is an instance of a class.
-It represents a real-world entity.
-
-💻 QUICK EXAMPLE:
-
-class Student:
-    name = "Sofath"
-
-s1 = Student()
-print(s1.name)
-
-⭐ IMPORTANT:
-- An object is created from a class.
-- Multiple objects can be created from one class.
-- Each object can have its own instance data.
-
-------------------------------------------
-
-📌 4. Attributes and Methods
-
-📖 DEFINITION:
-Attributes are variables belonging to a class or object.
-Methods are functions defined inside a class.
-
-💻 QUICK EXAMPLE:
-
-class Student:
-    name = "Sofath"
-
     def display(self):
-        print("Welcome Sofath")
+        print(self.name)
+        print(self.age)
 
 s1 = Student()
-print(s1.name)
 s1.display()
+```
 
-⭐ IMPORTANT:
-- Attributes store data.
-- Methods perform actions.
-- Methods are defined using def.
+### Output
+```text
+Sofath
+20
+```
 
-------------------------------------------
+## 3. 📌 Object
 
-📌 5. Instance Attributes vs Class Attributes
+### 📖 Definition
+An object is an instance of a class.
 
-📖 DEFINITION:
-Class attributes are shared through the class.
+```python
+class Car:
+    brand = "BMW"
+
+car1 = Car()
+car2 = Car()
+
+print(car1.brand)
+print(car2.brand)
+```
+
+## 4. 📌 Attributes and Methods
+
+- Attributes: Variables inside a class.
+- Methods: Functions inside a class.
+
+```python
+class Employee:
+    company = "Google"
+
+    def work(self):
+        print("Employee is working")
+
+e1 = Employee()
+print(e1.company)
+e1.work()
+```
+
+## 5. 📌 Instance Attributes
+
 Instance attributes belong to individual objects.
 
-💻 QUICK EXAMPLE:
-
+```python
 class Student:
-    college = "MBU"
-
-    def __init__(self, name):
+    def display(self, name):
         self.name = name
+        print(self.name)
 
-s1 = Student("Sofath")
-s2 = Student("Rahul")
+s1 = Student()
+s1.display("Sofath")
+```
 
-print(s1.name)
-print(s2.name)
-print(s1.college)
+### ⭐ Important Points
+- Class = Blueprint.
+- Object = Instance of a class.
+- Attributes = Data.
+- Methods = Behaviour.
+- Python uses `self` to refer to the current object.
+- Unlike Java, Python does not require you to declare variable types.
 
-⭐ IMPORTANT:
-- college is a class attribute.
-- name is an instance attribute.
-- Instance attributes can differ between objects.
-
-💻 DAY 1 PRACTICE:
+### 📝 Practice
 1. Create a Student class with name and age.
-2. Create a Car class with brand and price.
-3. Create a Calculator class with add and subtract methods.
-4. Create three objects of the same class.
+2. Create a Car class with brand and model.
+3. Create an Employee class with name and salary.
+4. Create two objects from the same class.
 
-==================================================
-📅 DAY 2 – CONSTRUCTOR, SELF AND INHERITANCE
-==================================================
+---
 
-📌 1. Constructor (__init__)
+# 📅 DAY 2 – CONSTRUCTORS AND INHERITANCE
 
-📖 DEFINITION:
-A constructor-like initializer initializes an object
-when it is created. Python uses the __init__() method
-for this purpose.
+## 1. 📌 Constructor (__init__)
 
-💻 QUICK EXAMPLE:
+### 📖 Definition
+A constructor initializes an object when it is created.
 
+Python uses the `__init__()` method.
+
+### 💻 Example
+```python
 class Student:
     def __init__(self, name, age):
         self.name = name
         self.age = age
 
-s1 = Student("Sofath", 20)
-
-print(s1.name)
-print(s1.age)
-
-⭐ IMPORTANT:
-- __init__() is automatically called after object creation.
-- It initializes object attributes.
-- It can accept parameters.
-- It is not technically the object-creation method;
-  __new__() handles object creation.
-
-------------------------------------------
-
-📌 2. self Keyword
-
-📖 DEFINITION:
-self refers to the current object of a class.
-It is used to access instance attributes and methods.
-
-💻 QUICK EXAMPLE:
-
-class Student:
     def display(self):
-        print("Hello Sofath")
+        print(self.name, self.age)
 
-s1 = Student()
+s1 = Student("Sofath", 20)
 s1.display()
+```
 
-⭐ IMPORTANT:
-- self refers to the current instance.
-- It is the first parameter of ordinary instance methods.
-- self is a convention, not a reserved keyword.
+### Output
+```text
+Sofath 20
+```
 
-------------------------------------------
+## 2. 📌 self Keyword
 
-📌 3. Inheritance
+`self` refers to the current object.
 
-📖 DEFINITION:
-Inheritance allows one class to acquire attributes
-and methods from another class.
+```python
+class Student:
+    def __init__(self, name):
+        self.name = name
 
-💻 QUICK EXAMPLE:
+    def show(self):
+        print(self.name)
 
+s1 = Student("Sofath")
+s1.show()
+```
+
+## 3. 📌 Inheritance
+
+### 📖 Definition
+Inheritance allows one class to acquire the properties and methods of another class.
+
+### 💻 Example
+```python
 class Animal:
-    def sound(self):
-        print("Animal makes sound")
+    def eat(self):
+        print("Eating")
 
 class Dog(Animal):
-    pass
+    def bark(self):
+        print("Barking")
 
 d = Dog()
-d.sound()
+d.eat()
+d.bark()
+```
 
-⭐ IMPORTANT:
-- Parent class = Base class.
-- Child class = Derived class.
-- Supports code reusability.
-- Python uses parentheses to specify a parent class.
+### Output
+```text
+Eating
+Barking
+```
 
-------------------------------------------
+## 4. 📌 Types of Inheritance
 
-📌 4. Types of Inheritance
+1. Single Inheritance – One child inherits one parent.
+2. Multiple Inheritance – One child inherits multiple parents.
+3. Multilevel Inheritance – A class inherits from another child class.
+4. Hierarchical Inheritance – Multiple child classes inherit one parent.
 
-📖 DEFINITION:
-Inheritance has different structures that describe
-how parent and child classes are connected.
+### Example: Multiple Inheritance
+```python
+class Father:
+    def skills1(self):
+        print("Programming")
 
-💻 QUICK EXAMPLES:
+class Mother:
+    def skills2(self):
+        print("Communication")
 
-# Single Inheritance
-class A:
+class Child(Father, Mother):
     pass
 
-class B(A):
-    pass
+c = Child()
+c.skills1()
+c.skills2()
+```
 
-# Multiple Inheritance
-class A:
-    pass
+### ⭐ Important Points
+- `__init__()` initializes an object.
+- `self` refers to the current object.
+- Inheritance promotes code reuse.
+- Python supports multiple inheritance.
+- Use `super()` to access parent-class functionality.
 
-class B:
-    pass
+### 📝 Practice
+1. Create a Person class and inherit it into Student.
+2. Create an Animal class and inherit it into Dog.
+3. Implement multiple inheritance.
+4. Create a multilevel inheritance example.
 
-class C(A, B):
-    pass
+---
 
-# Multilevel Inheritance
-class A:
-    pass
+# 📅 DAY 3 – ENCAPSULATION, POLYMORPHISM AND ABSTRACTION
 
-class B(A):
-    pass
+## 1. 📌 Encapsulation
 
-class C(B):
-    pass
+### 📖 Definition
+Encapsulation combines data and methods inside a class and controls how data is accessed.
 
-# Hierarchical Inheritance
-class A:
-    pass
-
-class B(A):
-    pass
-
-class C(A):
-    pass
-
-⭐ IMPORTANT:
-1. Single = One parent, one child.
-2. Multiple = One child, multiple parents.
-3. Multilevel = Chain of inheritance.
-4. Hierarchical = One parent, multiple children.
-
-💻 DAY 2 PRACTICE:
-1. Create an Employee class using a constructor.
-2. Create a Parent and Child class.
-3. Create Vehicle and Car classes.
-4. Demonstrate all four types of inheritance.
-
-==================================================
-📅 DAY 3 – ENCAPSULATION, POLYMORPHISM
-             AND ABSTRACTION
-==================================================
-
-📌 1. Encapsulation
-
-📖 DEFINITION:
-Encapsulation means combining data and methods inside
-a class and controlling access to the data.
-
-💻 QUICK EXAMPLE:
-
+### 💻 Example
+```python
 class Bank:
-    def __init__(self, balance):
-        self.__balance = balance
+    def __init__(self):
+        self.__balance = 1000
 
-    def show_balance(self):
-        print(self.__balance)
+    def get_balance(self):
+        return self.__balance
 
-b = Bank(5000)
-b.show_balance()
+b = Bank()
+print(b.get_balance())
+```
 
-⭐ IMPORTANT:
-- Public: name
-- Protected convention: _name
-- Private/name mangling: __name
-- Double underscore uses name mangling.
-- It helps control access to data.
+### Output
+```text
+1000
+```
 
-------------------------------------------
+Note: Double underscore triggers name mangling in Python. It does not provide absolute private access like Java's `private`.
 
-📌 2. Polymorphism
+## 2. 📌 Polymorphism
 
-📖 DEFINITION:
-Polymorphism means one interface can have different
-behaviours depending on the object.
+### 📖 Definition
+Polymorphism means one interface can have different behaviours.
 
-💻 QUICK EXAMPLE:
-
+### 💻 Example
+```python
 class Dog:
     def sound(self):
         print("Bark")
@@ -307,24 +270,20 @@ class Cat:
 
 for animal in [Dog(), Cat()]:
     animal.sound()
+```
 
-⭐ IMPORTANT:
-- Poly = Many.
-- Morphism = Forms.
-- Same method name can produce different behaviours.
-- Python supports polymorphism through duck typing.
+### Output
+```text
+Bark
+Meow
+```
 
-------------------------------------------
+## 3. 📌 Method Overriding
 
-📌 3. Method Overriding
+### 📖 Definition
+When a child class provides its own implementation of a parent class method, it is called method overriding.
 
-📖 DEFINITION:
-When a child class provides its own implementation
-of a method already defined in its parent class,
-it is called method overriding.
-
-💻 QUICK EXAMPLE:
-
+```python
 class Animal:
     def sound(self):
         print("Animal sound")
@@ -335,26 +294,19 @@ class Dog(Animal):
 
 d = Dog()
 d.sound()
+```
 
-⭐ IMPORTANT:
-- Occurs between parent and child classes.
-- Child method takes precedence when called on child object.
-- Used to customize inherited behaviour.
+## 4. 📌 Abstraction
 
-------------------------------------------
+### 📖 Definition
+Abstraction hides implementation details and exposes only essential functionality.
 
-📌 4. Abstraction
+Python supports abstraction through the `abc` module.
 
-📖 DEFINITION:
-Abstraction means hiding implementation details
-and showing only essential features.
-
-💻 QUICK EXAMPLE:
-
+```python
 from abc import ABC, abstractmethod
 
 class Shape(ABC):
-
     @abstractmethod
     def area(self):
         pass
@@ -365,514 +317,301 @@ class Circle(Shape):
 
 c = Circle()
 print(c.area())
+```
 
-⭐ IMPORTANT:
-- Python supports abstraction using the abc module.
-- ABC is the Abstract Base Class.
-- @abstractmethod defines an abstract method.
-- A concrete child class must implement abstract methods.
+### ⭐ Important Points
+- Encapsulation = Data protection and controlled access.
+- Inheritance = Code reuse.
+- Polymorphism = Different behaviours through a common interface.
+- Abstraction = Hiding implementation details.
+- Overriding = Redefining a parent method.
 
-💻 DAY 3 PRACTICE:
-1. Create a Bank Account class.
-2. Create Dog and Cat classes with sound methods.
-3. Create Shape, Circle and Rectangle classes.
-4. Demonstrate method overriding.
-5. Create an abstract class with an abstract method.
+### 📝 Practice
+1. Create a Bank class with a balance.
+2. Create Dog and Cat classes with different sounds.
+3. Implement method overriding.
+4. Create an abstract Shape class.
 
-==================================================
-📅 DAY 4 – FILE HANDLING
-==================================================
+---
 
-📌 1. What is File Handling?
+# 📅 DAY 4 – FILE HANDLING
 
-📖 DEFINITION:
-File handling is used to create, read, write,
-append and manage information stored in files.
+## 1. 📌 File Handling
 
-------------------------------------------
+### 📖 Definition
+File handling allows Python programs to create, read, write and modify files.
 
-📌 2. File Modes
-
-📖 DEFINITION:
-File modes specify how a file should be opened.
-
-💻 QUICK EXAMPLE:
-
-file = open("sample.txt", "r")
+### 💻 Creating and Writing a File
+```python
+file = open("data.txt", "w")
+file.write("Welcome to Python")
 file.close()
+```
 
-⭐ IMPORTANT:
+## 2. 📌 File Opening Modes
 
-r = Read
-w = Write (overwrites existing content)
-a = Append (adds content at the end)
-x = Create (fails if file already exists)
-r+ = Read and write
-w+ = Write and read (overwrites)
-a+ = Append and read
+| Mode | Meaning |
+|---|---|
+| r | Read |
+| w | Write (overwrites existing content) |
+| a | Append |
+| x | Create a new file |
+| r+ | Read and write |
+| w+ | Write and read (overwrites) |
+| a+ | Append and read |
 
-------------------------------------------
+## 3. 📌 Reading a File
 
-📌 3. Writing into a File
+```python
+file = open("data.txt", "r")
+content = file.read()
+print(content)
+file.close()
+```
 
-📖 DEFINITION:
-The write() method stores text inside a file.
+## 4. 📌 Reading Methods
 
-💻 QUICK EXAMPLE:
+- `read()` – Reads the complete file.
+- `readline()` – Reads one line.
+- `readlines()` – Returns all lines as a list.
 
-with open("sample.txt", "w") as file:
-    file.write("Hello Sofath")
+## 5. 📌 Appending Data
 
-⭐ IMPORTANT:
-- w mode creates a file if it doesn't exist.
-- Existing contents are overwritten.
+```python
+file = open("data.txt", "a")
+file.write("\nLearning AI Engineering")
+file.close()
+```
 
-------------------------------------------
+## 6. 📌 with Statement
 
-📌 4. Reading a File
+### 📖 Definition
+The `with` statement automatically closes a file after its block finishes.
 
-📖 DEFINITION:
-The read() method reads the contents of a file.
+```python
+with open("data.txt", "r") as file:
+    content = file.read()
+    print(content)
+```
 
-💻 QUICK EXAMPLE:
+### ⭐ Important Points
+- Always prefer `with open()` for safe file handling.
+- `w` overwrites existing content.
+- `a` adds content at the end.
+- `r` reads existing content.
+- FileNotFoundError occurs when a file cannot be found.
 
-with open("sample.txt", "r") as file:
-    data = file.read()
-    print(data)
+### 📝 Practice
+1. Create a file and write your name.
+2. Read the contents of a file.
+3. Append a new line.
+4. Count the number of lines in a file.
+5. Store five student names in a file.
 
-⭐ IMPORTANT:
-- r mode is used for reading.
-- File should exist.
+---
 
-------------------------------------------
+# 📅 DAY 5 – EXCEPTION HANDLING
 
-📌 5. Appending to a File
+## 1. 📌 Exception
 
-📖 DEFINITION:
-Appending means adding new information without
-removing existing content.
+### 📖 Definition
+An exception is an error that occurs during program execution and interrupts the normal flow.
 
-💻 QUICK EXAMPLE:
+Examples:
+- ZeroDivisionError
+- ValueError
+- TypeError
+- IndexError
+- KeyError
+- FileNotFoundError
 
-with open("sample.txt", "a") as file:
-    file.write("\nWelcome to Week 3")
+## 2. 📌 try and except
 
-⭐ IMPORTANT:
-- a mode preserves existing contents.
-- New data is added at the end.
+### 📖 Definition
+`try` contains code that may cause an error. `except` handles that error.
 
-------------------------------------------
-
-📌 6. File Reading Methods
-
-📖 DEFINITION:
-Python provides different methods to read file content.
-
-💻 QUICK EXAMPLE:
-
-with open("sample.txt", "r") as file:
-    print(file.read())
-    # Reads entire remaining content
-
-with open("sample.txt", "r") as file:
-    print(file.readline())
-    # Reads one line
-
-with open("sample.txt", "r") as file:
-    print(file.readlines())
-    # Returns lines as a list
-
-⭐ IMPORTANT:
-read() = Entire remaining content.
-readline() = One line.
-readlines() = List of lines.
-
-------------------------------------------
-
-📌 7. with open()
-
-📖 DEFINITION:
-The with statement manages a file automatically
-and closes it after the block finishes.
-
-💻 QUICK EXAMPLE:
-
-with open("sample.txt", "r") as file:
-    print(file.read())
-
-⭐ IMPORTANT:
-- Automatically closes the file.
-- Preferred over manually opening and closing files.
-
-------------------------------------------
-
-📌 8. FileNotFoundError
-
-📖 DEFINITION:
-This exception occurs when Python cannot find
-the requested file.
-
-💻 QUICK EXAMPLE:
-
+```python
 try:
-    with open("missing.txt", "r") as file:
-        print(file.read())
-
-except FileNotFoundError:
-    print("File not found")
-
-⭐ IMPORTANT:
-- Commonly occurs when reading a missing file.
-- Handle it using try and except.
-
-💻 DAY 4 PRACTICE:
-1. Create a text file.
-2. Store your name and college details.
-3. Read and display file contents.
-4. Append new information.
-5. Count the number of lines.
-6. Handle FileNotFoundError.
-
-==================================================
-📅 DAY 5 – EXCEPTION HANDLING
-==================================================
-
-📌 1. Exception Handling
-
-📖 DEFINITION:
-Exception handling is a mechanism used to handle
-runtime errors without unexpectedly terminating
-the program.
-
-------------------------------------------
-
-📌 2. try and except
-
-📖 DEFINITION:
-try contains risky code.
-except handles exceptions raised in the try block.
-
-💻 QUICK EXAMPLE:
-
-try:
-    a = int(input("Enter number: "))
-    b = int(input("Enter divisor: "))
-    print(a / b)
-
+    a = 10 / 0
 except ZeroDivisionError:
     print("Cannot divide by zero")
+```
 
-except ValueError:
-    print("Enter valid numbers")
+## 3. 📌 else
 
-⭐ IMPORTANT:
-- Put risky code inside try.
-- Handle expected errors using except.
-- Multiple except blocks are allowed.
+The `else` block executes when no exception occurs.
 
-------------------------------------------
-
-📌 3. else
-
-📖 DEFINITION:
-else executes when no exception occurs in try.
-
-💻 QUICK EXAMPLE:
-
+```python
 try:
-    num = int(input("Enter number: "))
-
-except ValueError:
-    print("Invalid input")
-
-else:
-    print("Valid number:", num)
-
-⭐ IMPORTANT:
-else executes only if try completes without an exception.
-
-------------------------------------------
-
-📌 4. finally
-
-📖 DEFINITION:
-finally executes whether an exception occurs or not.
-
-💻 QUICK EXAMPLE:
-
-try:
-    print(10 / 2)
-
+    a = 10 / 2
 except ZeroDivisionError:
     print("Error")
+else:
+    print(a)
+```
 
+## 4. 📌 finally
+
+The `finally` block executes whether an exception occurs or not.
+
+```python
+try:
+    print("Program running")
+except:
+    print("Error occurred")
 finally:
     print("Program completed")
+```
 
-⭐ IMPORTANT:
-- Used for cleanup operations.
-- Executes whether an exception occurs or not.
+## 5. 📌 raise Keyword
 
-------------------------------------------
+Used to manually raise an exception.
 
-📌 5. raise
-
-📖 DEFINITION:
-raise is used to manually raise an exception.
-
-💻 QUICK EXAMPLE:
-
+```python
 age = 15
 
 if age < 18:
     raise ValueError("Age must be 18 or above")
+```
 
-⭐ IMPORTANT:
-- Used for custom validation.
-- Can raise built-in or custom exceptions.
+## 6. 📌 Custom Exception
 
-------------------------------------------
-
-📌 6. Common Python Exceptions
-
-1. ZeroDivisionError
-   Division by zero.
-
-2. ValueError
-   Correct type but invalid value.
-
-3. TypeError
-   Operation on incompatible types.
-
-4. IndexError
-   Invalid list or sequence index.
-
-5. KeyError
-   Missing dictionary key.
-
-6. FileNotFoundError
-   Requested file does not exist.
-
-7. NameError
-   Variable name is not defined.
-
-------------------------------------------
-
-📌 7. Custom Exceptions
-
-📖 DEFINITION:
-A custom exception is an exception created by
-the programmer for a specific situation.
-
-💻 QUICK EXAMPLE:
-
-class AgeError(Exception):
+```python
+class InvalidAgeError(Exception):
     pass
 
 age = 15
 
 if age < 18:
-    raise AgeError("Age must be 18 or above")
+    raise InvalidAgeError("Invalid age")
+```
 
-⭐ IMPORTANT:
-- Custom exceptions inherit from Exception.
-- Useful for application-specific errors.
+### ⭐ Important Points
+- `try` = Test risky code.
+- `except` = Handle an exception.
+- `else` = Runs when there is no exception.
+- `finally` = Runs regardless of an exception.
+- `raise` = Manually generate an exception.
+- Avoid using a bare `except` when a specific exception can be handled.
 
-💻 DAY 5 PRACTICE:
+### 📝 Practice
 1. Handle division by zero.
-2. Handle invalid user input.
-3. Create an age validation program.
-4. Build a calculator with exception handling.
-5. Handle FileNotFoundError.
-6. Create your own custom exception.
+2. Handle invalid integer input.
+3. Handle a missing file.
+4. Check whether a number is positive.
+5. Create a custom exception for insufficient bank balance.
 
-==================================================
-📅 DAY 6 – NUMPY FUNDAMENTALS
-==================================================
+---
 
-📌 1. What is NumPy?
+# 📅 DAY 6 – NUMPY BASICS
 
-📖 DEFINITION:
-NumPy stands for Numerical Python.
-It is a Python library used for numerical computing.
-It provides efficient multidimensional arrays.
+## 1. 📌 NumPy
 
-⭐ IMPORTANT:
-- Used in Data Science and Machine Learning.
-- Supports mathematical operations.
-- Provides efficient array operations.
+### 📖 Definition
+NumPy (Numerical Python) is a Python library used for fast numerical calculations and working with arrays.
 
-------------------------------------------
+It is widely used in Data Science and Machine Learning.
 
-📌 2. Installing and Importing NumPy
+### Installation
+```bash
+pip install numpy
+```
 
-💻 QUICK EXAMPLE:
-
-# Install using terminal:
-# pip install numpy
-
+### Import
+```python
 import numpy as np
+```
 
-⭐ IMPORTANT:
-np is the common alias for NumPy.
+## 2. 📌 NumPy Array
 
-------------------------------------------
+### 📖 Definition
+An array is a collection of elements, usually of the same data type.
 
-📌 3. Creating an Array
-
-📖 DEFINITION:
-An array is a collection of elements of the same
-data type, organized in one or more dimensions.
-
-💻 QUICK EXAMPLE:
-
+```python
 import numpy as np
 
 arr = np.array([10, 20, 30, 40])
+
 print(arr)
+```
 
-⭐ IMPORTANT:
-np.array() creates a NumPy array.
+Output:
+```text
+[10 20 30 40]
+```
 
-------------------------------------------
+## 3. 📌 Array Dimensions
 
-📌 4. Array Dimensions
+```python
+arr = np.array([10, 20, 30])
+print(arr.ndim)
+```
 
-📖 DEFINITION:
-Dimensions represent the number of axes in an array.
+Output:
+```text
+1
+```
 
-💻 QUICK EXAMPLE:
+- 1D = One-dimensional array.
+- 2D = Rows and columns.
+- 3D = Collection of 2D arrays.
 
-a = np.array([1, 2, 3])
-print(a.ndim)
+## 4. 📌 Shape and Data Type
 
-b = np.array([[1, 2], [3, 4]])
-print(b.ndim)
-
-⭐ IMPORTANT:
-1D = One-dimensional array.
-2D = Two-dimensional array.
-3D = Three-dimensional array.
-ndim returns the number of dimensions.
-
-------------------------------------------
-
-📌 5. Array Shape
-
-📖 DEFINITION:
-Shape represents the number of elements along
-each dimension of an array.
-
-💻 QUICK EXAMPLE:
-
-arr = np.array([[1, 2, 3], [4, 5, 6]])
+```python
+arr = np.array([[1, 2], [3, 4]])
 
 print(arr.shape)
-
-OUTPUT:
-(2, 3)
-
-⭐ IMPORTANT:
-(2, 3) means 2 rows and 3 columns.
-
-------------------------------------------
-
-📌 6. Data Type
-
-📖 DEFINITION:
-dtype tells us the data type of array elements.
-
-💻 QUICK EXAMPLE:
-
-arr = np.array([10, 20, 30])
 print(arr.dtype)
+```
 
-⭐ IMPORTANT:
-Common types include int64, float64 and bool.
-Actual dtype depends on the data and system.
+Output:
+```text
+(2, 2)
+int64
+```
 
-------------------------------------------
+The exact integer dtype can vary by system.
 
-📌 7. Array Indexing
+## 5. 📌 Indexing and Slicing
 
-📖 DEFINITION:
-Indexing is used to access individual elements
-inside an array.
-
-💻 QUICK EXAMPLE:
-
+```python
 arr = np.array([10, 20, 30, 40])
 
 print(arr[0])
-print(arr[2])
+print(arr[1:3])
+```
 
-OUTPUT:
+Output:
+```text
 10
-30
+[20 30]
+```
 
-⭐ IMPORTANT:
-- Index starts from 0.
-- Negative indexing accesses elements from the end.
+## 6. 📌 Array Operations
 
-------------------------------------------
-
-📌 8. Array Slicing
-
-📖 DEFINITION:
-Slicing is used to access a portion of an array.
-
-💻 QUICK EXAMPLE:
-
-arr = np.array([10, 20, 30, 40, 50])
-
-print(arr[1:4])
-
-OUTPUT:
-[20 30 40]
-
-⭐ IMPORTANT:
-Syntax: array[start:stop:step]
-Stop index is excluded.
-
-------------------------------------------
-
-📌 9. Mathematical Operations
-
-📖 DEFINITION:
-NumPy supports element-wise mathematical operations
-between compatible arrays.
-
-💻 QUICK EXAMPLE:
-
-a = np.array([10, 20, 30])
-b = np.array([1, 2, 3])
+```python
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
 
 print(a + b)
-print(a - b)
 print(a * b)
-print(a / b)
+print(a - b)
+```
 
-OUTPUT:
-[11 22 33]
-[9 18 27]
-[10 40 90]
-[10. 10. 10.]
+Output:
+```text
+[5 7 9]
+[4 10 18]
+[-3 -3 -3]
+```
 
-⭐ IMPORTANT:
-- Operations happen element by element.
-- Compatible shapes are required.
+These operations happen element by element.
 
-------------------------------------------
+## 7. 📌 Mathematical Functions
 
-📌 10. Statistical Functions
-
-📖 DEFINITION:
-NumPy provides functions to calculate statistical
-values from arrays.
-
-💻 QUICK EXAMPLE:
-
-arr = np.array([10, 20, 30, 40, 50])
+```python
+arr = np.array([10, 20, 30, 40])
 
 print(np.sum(arr))
 print(np.mean(arr))
@@ -880,272 +619,200 @@ print(np.max(arr))
 print(np.min(arr))
 print(np.std(arr))
 print(np.median(arr))
+```
 
-⭐ IMPORTANT:
-sum = Total.
-mean = Average.
-max = Largest value.
-min = Smallest value.
-std = Standard deviation.
-median = Middle value after sorting.
+## 8. 📌 Reshape
 
-------------------------------------------
+Changes the dimensions of an array without changing its data.
 
-📌 11. Reshaping Arrays
-
-📖 DEFINITION:
-Reshaping changes the dimensions of an array
-without changing its elements.
-
-💻 QUICK EXAMPLE:
-
+```python
 arr = np.array([1, 2, 3, 4, 5, 6])
 
 new_arr = arr.reshape(2, 3)
 
 print(new_arr)
+```
 
-OUTPUT:
+Output:
+```text
 [[1 2 3]
  [4 5 6]]
+```
 
-⭐ IMPORTANT:
-- Total number of elements must remain the same.
-- 6 elements can become (2, 3) or (3, 2).
+## 9. 📌 Creating Arrays
 
-------------------------------------------
+```python
+np.zeros((2, 3))
+np.ones((2, 3))
+np.arange(1, 10)
+np.linspace(1, 10, 5)
+```
 
-📌 12. Special Arrays
+- zeros() = Creates an array of zeros.
+- ones() = Creates an array of ones.
+- arange() = Creates values using a step size.
+- linspace() = Creates evenly spaced values.
 
-📖 DEFINITION:
-NumPy provides functions to create arrays
-with predefined values or sequences.
+## 10. 📌 Broadcasting
 
-💻 QUICK EXAMPLE:
+Broadcasting allows NumPy to perform operations on arrays with compatible shapes.
 
-print(np.zeros(5))
-print(np.ones(5))
-print(np.arange(1, 10))
-print(np.linspace(1, 10, 5))
+```python
+arr = np.array([1, 2, 3])
+print(arr + 10)
+```
 
-⭐ IMPORTANT:
-zeros() = Array filled with zeros.
-ones() = Array filled with ones.
-arange() = Values at a specified step interval.
-linspace() = Specified number of equally spaced values.
+Output:
+```text
+[11 12 13]
+```
 
-------------------------------------------
+## 11. 📌 Vectorization
 
-📌 13. Broadcasting
+Vectorization means performing operations on entire arrays instead of writing explicit Python loops.
 
-📖 DEFINITION:
-Broadcasting allows NumPy to perform operations
-between arrays with compatible shapes.
-
-💻 QUICK EXAMPLE:
-
-arr = np.array([10, 20, 30])
-
-print(arr + 5)
-
-OUTPUT:
-[15 25 35]
-
-⭐ IMPORTANT:
-- A scalar can operate on every array element.
-- NumPy checks shape compatibility.
-- Incompatible shapes produce an error.
-
-------------------------------------------
-
-📌 14. Vectorization
-
-📖 DEFINITION:
-Vectorization means performing operations on
-entire arrays without writing explicit Python loops.
-
-💻 QUICK EXAMPLE:
-
+```python
 arr = np.array([1, 2, 3, 4])
-
 print(arr * 2)
+```
 
-OUTPUT:
-[2 4 6 8]
+## 12. 📌 Random Numbers
 
-⭐ IMPORTANT:
-- Makes numerical code concise.
-- Often faster than ordinary Python loops.
-- Widely used in Machine Learning.
+```python
+np.random.randint(1, 100, size=5)
+np.random.rand(3)
+```
 
-------------------------------------------
+## 13. 📌 Matrix Operations
 
-📌 15. Random Number Generation
-
-📖 DEFINITION:
-NumPy random functions generate random values
-for simulations and numerical experiments.
-
-💻 QUICK EXAMPLE:
-
-print(np.random.randint(1, 10, size=5))
-print(np.random.rand(3))
-
-⭐ IMPORTANT:
-- randint() generates random integers.
-- rand() generates random values between 0 and 1.
-- Set a random seed for reproducibility.
-
-------------------------------------------
-
-📌 16. Copy vs View
-
-📖 DEFINITION:
-A copy creates independent array data.
-A view shares the original array's underlying data.
-
-💻 QUICK EXAMPLE:
-
-arr = np.array([10, 20, 30])
-
-copy_arr = arr.copy()
-view_arr = arr.view()
-
-⭐ IMPORTANT:
-- Changing a copy does not change the original.
-- Changing a view can affect the original.
-- Useful when managing array memory.
-
-------------------------------------------
-
-📌 17. Basic Matrix Operations
-
-📖 DEFINITION:
-NumPy supports mathematical operations on matrices,
-including matrix multiplication and transpose.
-
-💻 QUICK EXAMPLE:
-
+```python
 a = np.array([[1, 2], [3, 4]])
 b = np.array([[5, 6], [7, 8]])
 
-print(a.T)
+print(a + b)
 print(a @ b)
+print(a.T)
+```
 
-⭐ IMPORTANT:
-- .T gives transpose.
-- @ performs matrix multiplication.
-- Matrix dimensions must be compatible.
+- `+` = Matrix addition.
+- `@` = Matrix multiplication.
+- `.T` = Transpose.
 
-💻 DAY 6 PRACTICE:
-1. Create a 1D array.
-2. Create a 2D array.
-3. Find mean, maximum and minimum.
-4. Add and multiply two arrays.
-5. Perform slicing.
-6. Reshape an array.
-7. Use zeros() and ones().
-8. Demonstrate broadcasting.
-9. Generate random numbers.
-10. Perform matrix multiplication.
+### ⭐ Important Points
+- NumPy is used for numerical computing.
+- NumPy arrays are generally faster than Python lists for numerical operations.
+- `ndim` = Number of dimensions.
+- `shape` = Array dimensions.
+- `dtype` = Data type.
+- `reshape()` = Changes array shape.
+- Broadcasting = Operations between compatible shapes.
+- Vectorization = Array-based operations without explicit loops.
 
-==================================================
-📅 DAY 7 – REVISION + WEEKLY ASSESSMENT
-==================================================
+### 📝 Practice
+1. Create a 1D array with 10 numbers.
+2. Create a 2D array with 3 rows and 3 columns.
+3. Find sum, mean, maximum and minimum.
+4. Multiply two arrays.
+5. Reshape a 1D array into a 2D array.
+6. Create an array of zeros and ones.
+7. Perform matrix multiplication.
 
-🧠 REVISE:
+---
 
-☐ Class and Object
-☐ Attributes and Methods
-☐ Class vs Instance Attributes
-☐ Constructor
-☐ self keyword
-☐ Inheritance and its types
-☐ Encapsulation
-☐ Polymorphism
-☐ Method Overriding
-☐ Abstraction
-☐ File Handling
-☐ File Modes
-☐ File Reading Methods
-☐ Exception Handling
-☐ try, except, else, finally
-☐ raise
-☐ Custom Exceptions
-☐ NumPy Arrays
-☐ Dimensions and Shape
-☐ Indexing and Slicing
-☐ Mathematical Operations
-☐ Statistical Functions
-☐ Reshaping
-☐ Broadcasting
-☐ Vectorization
-☐ Random Arrays
-☐ Copy vs View
-☐ Matrix Operations
+# 📅 DAY 7 – REVISION AND MINI PROJECT
 
-==================================================
-🏆 WEEK 3 MINI PROJECT
-==================================================
+## 🎯 Mini Project: Student Record Management System
 
-📌 PROJECT: STUDENT RECORD MANAGEMENT SYSTEM
+### Project Objective
+Build a simple student management system using:
+- OOP
+- Classes and Objects
+- Constructors
+- File Handling
+- Exception Handling
 
-🎯 OBJECTIVE:
-Build a Python application to manage student records.
-
-FEATURES:
-
+### Requirements
 1. Add student details.
-2. Display all students.
-3. Search for a student.
-4. Store student records in a file.
-5. Handle invalid inputs using exceptions.
-6. Use classes and objects.
-7. Allow multiple student records.
+2. Store student name, roll number and marks.
+3. Display student details.
+4. Save student records in a text file.
+5. Read student records from the file.
+6. Handle invalid input and missing files.
 
-🛠️ TECHNOLOGIES:
-Python
-OOP
-File Handling
-Exception Handling
+### Starter Code
+```python
+class Student:
+    def __init__(self, name, roll, marks):
+        self.name = name
+        self.roll = roll
+        self.marks = marks
 
-⭐ EXPECTED LEARNING:
-- Build a complete small application.
-- Organize code using classes.
-- Store and retrieve data.
-- Handle runtime errors.
+    def display(self):
+        print("Name:", self.name)
+        print("Roll:", self.roll)
+        print("Marks:", self.marks)
 
-==================================================
-🎯 WEEK 3 FINAL OUTCOME
-==================================================
 
-After completing Week 3, you should be able to:
+students = []
 
-✅ Write Python programs independently.
-✅ Understand all four major OOP principles.
-✅ Use classes, objects and inheritance.
-✅ Read and write files.
-✅ Handle exceptions.
-✅ Create and manipulate NumPy arrays.
-✅ Perform basic numerical operations.
-✅ Build a Student Record Management System.
+try:
+    n = int(input("Enter number of students: "))
 
-==================================================
-🚀 NEXT WEEK – PHASE 2
-==================================================
+    for i in range(n):
+        name = input("Enter name: ")
+        roll = input("Enter roll number: ")
+        marks = float(input("Enter marks: "))
 
-WEEK 4: MATHEMATICS FOR AI
+        s = Student(name, roll, marks)
+        students.append(s)
 
-Topics:
-1. Linear Algebra
-2. Scalars and Vectors
-3. Vector Operations
-4. Matrices
-5. Matrix Operations
+    with open("students.txt", "w") as file:
+        for s in students:
+            file.write(
+                f"{s.name},{s.roll},{s.marks}\n"
+            )
 
-⚠️ IMPORTANT RULE:
-Do not jump to Week 4 until Week 3 is completed.
+    print("Records saved successfully!")
 
-🔥 JAVA + DSA: Continue 60 minutes every day.
+except ValueError:
+    print("Please enter valid numerical values.")
 
-END OF WEEK 3 NOTES.
+for s in students:
+    s.display()
+```
+
+### Final Assessment
+- Explain OOP and its four principles.
+- What is the difference between a class and an object?
+- What is the purpose of `self`?
+- Explain inheritance with an example.
+- What is method overriding?
+- Explain file opening modes.
+- What is exception handling?
+- Difference between `except` and `finally`.
+- What is NumPy?
+- Difference between a Python list and NumPy array.
+- Explain array shape and dimensions.
+- What is broadcasting?
+
+---
+
+# 🏆 WEEK 3 COMPLETION CHECKLIST
+
+[ ] Understand classes and objects.
+[ ] Understand constructors and self.
+[ ] Understand inheritance.
+[ ] Understand encapsulation.
+[ ] Understand polymorphism.
+[ ] Understand abstraction.
+[ ] Read and write files.
+[ ] Handle exceptions.
+[ ] Create NumPy arrays.
+[ ] Perform NumPy operations.
+[ ] Complete the Student Record Management System.
+
+## 🎯 FINAL WEEKLY TARGET
+
+I should be able to write a Python program using OOP, store and retrieve information from files, handle errors and perform basic numerical operations using NumPy.
+
+**Next: WEEK 4 – MATHEMATICS FOR AI (Linear Algebra and Vectors).**
